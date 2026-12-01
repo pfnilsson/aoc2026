@@ -1,3 +1,4 @@
+// Package shared contains helpers
 package shared
 
 import (
@@ -299,7 +300,7 @@ func (s Set[T]) String() string {
 	sb.WriteString("{")
 
 	for item := range s.elements {
-		sb.WriteString(fmt.Sprintf("%v, ", item))
+		fmt.Fprintf(&sb, "%v, ", item)
 	}
 
 	sb.WriteString("}")
@@ -513,7 +514,7 @@ func (pq PriorityQueue[T]) Swap(i, j int) {
 	pq[j].index = j
 }
 
-func (pq *PriorityQueue[T]) Push(x interface{}) {
+func (pq *PriorityQueue[T]) Push(x any) {
 	n := len(*pq)
 	item, ok := x.(*PriorityQueueEntry[T])
 	if !ok {
@@ -523,7 +524,7 @@ func (pq *PriorityQueue[T]) Push(x interface{}) {
 	*pq = append(*pq, item)
 }
 
-func (pq *PriorityQueue[T]) Pop() interface{} {
+func (pq *PriorityQueue[T]) Pop() any {
 	old := *pq
 	n := len(old)
 	if n == 0 {
@@ -606,7 +607,7 @@ func (q *FIFOQueue[T]) String() string {
 	var sb strings.Builder
 	sb.WriteString("[")
 	for i := 0; i < q.size; i++ {
-		sb.WriteString(fmt.Sprintf("%v, ", q.Items[(q.front+i)%q.capacity]))
+		fmt.Fprintf(&sb, "%v, ", q.Items[(q.front+i)%q.capacity])
 	}
 	sb.WriteString("]")
 	return sb.String()
